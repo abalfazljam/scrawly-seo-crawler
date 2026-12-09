@@ -15,10 +15,10 @@
 </p>
 
 <p align="center">
-  <a href="LICENSE"><img alt="مجوز MIT" src="https://img.shields.io/badge/license-MIT-6366f1"></a>
-  <img alt="macOS، Windows و Linux" src="https://img.shields.io/badge/platform-macOS%20%7C%20Windows%20%7C%20Linux-6366f1">
-  <img alt="۲۵۰ بررسی" src="https://img.shields.io/badge/checks-250-a855f7">
-  <a href="https://github.com/abalfazljam/scrawly-seo-crawler/releases"><img alt="آخرین نسخه" src="https://img.shields.io/github/v/release/abalfazljam/scrawly-seo-crawler?color=a855f7"></a>
+  <b>مجوز MIT</b> ·
+  <b>macOS، Windows و Linux</b> ·
+  <b>۲۵۰ بررسی</b> ·
+  <a href="https://github.com/abalfazljam/scrawly-seo-crawler/releases"><b>نسخه ۱.۱.۰</b></a>
 </p>
 
 **Scrawly** یک خزنده دسکتاپ رایگان و متن‌باز سئو و ابزار بازرسی فنی سایت برای
@@ -38,7 +38,7 @@ macOS، Windows و Linux است. یک وب‌سایت را خزش می‌کند�
 > Perplexity، Google AI Overviews) بازرسی می‌کند؛ بدون حساب و بدون محدودیت صفحه.
 
 <p align="center">
-  <img src="site/images/scrawly-free-seo-crawler-built-for-google-and-ai-search-hero.png" width="900" alt="Scrawly: خزنده دسکتاپ رایگان سئو برای جستجوی مدرن">
+  <img src="site/images/fa-scrawly-hero.png" width="900" alt="Scrawly: خزنده دسکتاپ رایگان سئو برای جستجوی مدرن">
 </p>
 
 ---
@@ -136,7 +136,7 @@ Scrawly **۲۵۰ بررسی** را در ۲۳ حوزه اجرا می‌کند. ه
 [docs/CHECK_MANIFEST.yaml](docs/CHECK_MANIFEST.yaml) است.
 
 <p align="center">
-  <img src="site/images/scrawly-250-technical-seo-checks-impact-matrix.png" width="900" alt="ماتریس تأثیر ۲۵۰ بررسی فنی سئو در Scrawly">
+  <img src="site/images/fa-checks.png" width="900" alt="ماتریس تأثیر ۲۵۰ بررسی فنی سئو در Scrawly">
 </p>
 
 **همچنین:** رندر جاوااسکریپت، استخراج سفارشی، پروفایل‌های ذخیره‌شده خزش، گراف
@@ -161,7 +161,7 @@ Screaming Frog SEO Spider و Sitebulb ابزارهای عالی‌ای هستن�
 | کد منبع | بسته | **باز: بخوانید، بررسی کنید، مشارکت کنید** |
 
 <p align="center">
-  <img src="site/images/scrawly-vs-screaming-frog-feature-comparison-table.png" width="900" alt="مقایسه Scrawly با Screaming Frog و Sitebulb">
+  <img src="site/images/fa-compare.png" width="900" alt="مقایسه Scrawly با Screaming Frog و Sitebulb">
 </p>
 
 Scrawly مستقل است و وابسته به Screaming Frog Ltd یا Sitebulb نیست.
@@ -184,13 +184,13 @@ Scrawly مستقل است و وابسته به Screaming Frog Ltd یا Sitebulb 
   جستجو و AI کمک می‌کنند بفهمند صفحه درباره چیست.
 
 <p align="center">
-  <img src="site/images/scrawly-geo-aeo-ai-crawlers-chatgpt-perplexity-audit.png" width="900" alt="بازرسی GEO و خزنده‌های AI در Scrawly">
+  <img src="site/images/fa-geo.png" width="900" alt="بازرسی GEO و خزنده‌های AI در Scrawly">
 </p>
 
 ## گردش کار چهارمرحله‌ای بازرسی آژانسی
 
 <p align="center">
-  <img src="site/images/scrawly-four-step-client-ready-audit-report-workflow.png" width="900" alt="گردش کار چهارمرحله‌ای بازرسی Scrawly">
+  <img src="site/images/fa-workflow.png" width="900" alt="گردش کار چهارمرحله‌ای بازرسی Scrawly">
 </p>
 
 1. **ورود نشانی هدف:** عمق، هم‌زمانی، عامل کاربر و قواعد robots سفارشی را تنظیم کنید.
