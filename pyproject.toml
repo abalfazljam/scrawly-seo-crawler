@@ -1,6 +1,6 @@
 [project]
 name = "sentinelseo"
-version = "1.2.0"
+version = "1.2.1"
 description = "Scrawly: free, open-source technical SEO and GEO crawler and site audit tool (a free alternative to paid desktop SEO crawlers), with safe, reversible WordPress fixes."
 readme = "README.md"
 requires-python = ">=3.11"

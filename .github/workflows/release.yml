@@ -96,22 +96,28 @@ jobs:
           files: dist-release/*
           generate_release_notes: true
           body: |
-            ## Scrawly 1.2.0 — offline Windows setup
+            ## Scrawly 1.2.1 — Windows launch fix
 
+            - The installed app now opens from the Start Menu and desktop shortcuts. A small
+              launcher gives Python a log file before the app starts; a missing error stream
+              used to close it before the window appeared.
+            - A second launch shows “Scrawly is already open” instead of failing silently.
+            - Startup errors go to `%APPDATA%\Scrawly\launcher.log` and a short message box.
+            - Offline installs skip the update check at launch.
             - The Windows setup is fully offline: Python and the crawler browser are inside it.
-            - The Add-a-website wizard is now fully Persian.
-            - The AI chat button no longer covers the icon rail in the RTL layout.
-            - The real Scrawly icon shows in the window and taskbar.
             - Installable packages for Windows, macOS and Linux.
 
             ---
 
-            ## Scrawly ۱.۲.۰ — نسخه نصبی آفلاین ویندوز
+            ## Scrawly ۱.۲.۱ — رفع مشکل باز نشدن در ویندوز
 
+            - برنامه نصب‌شده حالا از منوی Start و میان‌بر دسکتاپ باز می‌شود. یک لانچر کوچک
+              پیش از اجرای برنامه، خروجی Python را به یک فایل لاگ می‌فرستد؛ نبودِ خروجی خطا
+              باعث می‌شد برنامه پیش از باز شدن پنجره بسته شود.
+            - اجرای دوم پیام «Scrawly از قبل باز است» را نشان می‌دهد و بی‌صدا شکست نمی‌خورد.
+            - خطاهای اجرا در `%APPDATA%\Scrawly\launcher.log` و در یک پیام کوتاه نمایش داده می‌شوند.
+            - نسخه آفلاین هنگام اجرا دیگر به اینترنت برای به‌روزرسانی مراجعه نمی‌کند.
             - ستاپ ویندوز کاملاً آفلاین است: Python و مرورگر خزنده همراه آن هستند.
-            - ویزارد «افزودن وب‌سایت» کاملاً فارسی شد.
-            - دکمه گفتگو با هوش مصنوعی دیگر روی آیکن‌های نوار کناری نمی‌افتد.
-            - آیکن واقعی Scrawly در پنجره و نوار وظیفه نمایش داده می‌شود.
             - بسته‌های نصبی برای Windows، macOS و Linux.
 
             فایل‌های نصبی را از بخش Assets همین صفحه دانلود کنید. راهنمای کامل در

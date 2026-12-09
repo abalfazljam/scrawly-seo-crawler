@@ -12,7 +12,7 @@ Unicode true
 !include "LogicLib.nsh"
 
 !ifndef VERSION
-  !define VERSION "1.2.0"
+  !define VERSION "1.2.1"
 !endif
 !ifndef STAGE
   !error "STAGE is required (the folder that holds runtime, browsers, src and ui)"
@@ -41,10 +41,8 @@ CRCCheck on
 !define MUI_ICON "${STAGE}\assets\icons\scrawly.ico"
 !define MUI_UNICON "${STAGE}\assets\icons\scrawly.ico"
 !define MUI_FINISHPAGE_RUN "$INSTDIR\runtime\pythonw.exe"
-!define MUI_FINISHPAGE_RUN_PARAMETERS "-m sentinelseo.desktop"
+!define MUI_FINISHPAGE_RUN_FUNCTION "LaunchScrawly"
 !define MUI_FINISHPAGE_RUN_TEXT "Open Scrawly"
-!define MUI_FINISHPAGE_SHOWREADME "$INSTDIR\INSTALL.txt"
-!define MUI_FINISHPAGE_SHOWREADME_TEXT "Show the install notes"
 
 !insertmacro MUI_PAGE_WELCOME
 !insertmacro MUI_PAGE_DIRECTORY
@@ -76,10 +74,10 @@ Section "Install"
   File /r "${STAGE}\*"
 
   CreateShortCut "$SMPROGRAMS\Scrawly.lnk" "$INSTDIR\runtime\pythonw.exe" \
-    "-m sentinelseo.desktop" "$INSTDIR\assets\icons\scrawly.ico" 0 SW_SHOWNORMAL "" \
+    '"$INSTDIR\Scrawly.pyw"' "$INSTDIR\assets\icons\scrawly.ico" 0 SW_SHOWNORMAL "" \
     "Scrawly: free SEO and GEO site audit"
   CreateShortCut "$DESKTOP\Scrawly.lnk" "$INSTDIR\runtime\pythonw.exe" \
-    "-m sentinelseo.desktop" "$INSTDIR\assets\icons\scrawly.ico" 0 SW_SHOWNORMAL "" \
+    '"$INSTDIR\Scrawly.pyw"' "$INSTDIR\assets\icons\scrawly.ico" 0 SW_SHOWNORMAL "" \
     "Scrawly: free SEO and GEO site audit"
 
   WriteUninstaller "$INSTDIR\Uninstall.exe"
@@ -96,6 +94,10 @@ Section "Install"
   WriteRegDWORD HKCU "${UNINST_KEY}" "NoRepair" 1
   WriteRegDWORD HKCU "${UNINST_KEY}" "EstimatedSize" ${APPSIZEKB}
 SectionEnd
+
+Function LaunchScrawly
+  Exec '"$INSTDIR\runtime\pythonw.exe" "$INSTDIR\Scrawly.pyw"'
+FunctionEnd
 
 Section "Uninstall"
   Delete "$SMPROGRAMS\Scrawly.lnk"

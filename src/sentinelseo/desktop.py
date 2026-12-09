@@ -18,6 +18,7 @@ import sys
 import tempfile
 import threading
 import time
+import traceback
 import urllib.request
 import webbrowser
 from pathlib import Path
@@ -44,6 +45,56 @@ def _app_data_dir() -> Path:
         base = Path(os.environ.get("XDG_DATA_HOME", str(home / ".local" / "share"))) / "scrawly"
     base.mkdir(parents=True, exist_ok=True)
     return base
+
+
+_instance_mutex: Any = None
+
+
+def _ensure_streams() -> Path:
+    """Give pythonw a place to write. A missing stderr used to close the app
+    before the window appeared, with no message."""
+    log_path = _app_data_dir() / "launcher.log"
+    if sys.stdout is not None and sys.stderr is not None:
+        return log_path
+    try:
+        stream = open(log_path, "a", encoding="utf-8", buffering=1)
+        if sys.stdout is None:
+            sys.stdout = stream
+        if sys.stderr is None:
+            sys.stderr = stream
+    except OSError:
+        pass
+    return log_path
+
+
+def _message_box(text: str, title: str = "Scrawly", flags: int = 0x10) -> None:
+    """A native message box, so a failed launch is never silent."""
+    if os.name == "nt":
+        try:
+            import ctypes
+            ctypes.windll.user32.MessageBoxW(None, text, title, flags)  # type: ignore[attr-defined]
+        except Exception:  # noqa: BLE001 (a message box must not block startup)
+            pass
+        return
+    stream = sys.stderr or sys.stdout
+    if stream is not None:
+        print(f"[scrawly] {text}", file=stream, flush=True)
+
+
+def _claim_single_instance() -> bool:
+    """One window per user. Two instances cannot share the WebView2 profile:
+    the second one would fail with a silent 'resource is in use' error."""
+    global _instance_mutex
+    if os.name != "nt":
+        return True
+    try:
+        import ctypes
+        kernel32 = ctypes.windll.kernel32  # type: ignore[attr-defined]
+        _instance_mutex = kernel32.CreateMutexW(None, False, "Local\\Scrawly.Desktop")
+        # 183 = ERROR_ALREADY_EXISTS
+        return not _instance_mutex or kernel32.GetLastError() != 183
+    except Exception:  # noqa: BLE001 (never block launch on a cosmetic guard)
+        return True
 
 
 def _set_windows_app_id() -> None:
@@ -312,6 +363,13 @@ class _DesktopApi:
 
 
 def main() -> None:
+    _ensure_streams()
+    if not _claim_single_instance():
+        _message_box("Scrawly is already open. Close the other Scrawly window, then open it again.",
+                     flags=0x40)
+        return
+    print("[scrawly] starting", flush=True)
+
     # 0) Offline installs ship the crawler browser inside the app folder. Point
     #    Playwright at it before anything imports the browser module, so no
     #    download is attempted on a machine without internet.
@@ -327,7 +385,9 @@ def main() -> None:
     edition.apply_desktop_defaults()
 
     # 1) Self-update from the git checkout (best effort) so installs stay current.
-    if os.environ.get("SCRAWLY_AUTO_UPDATE", "1").lower() not in ("0", "false", "off", "no"):
+    #    An offline install already has everything; don't touch the network there.
+    default_update = "0" if bundled_browsers.is_dir() else "1"
+    if os.environ.get("SCRAWLY_AUTO_UPDATE", default_update).lower() not in ("0", "false", "off", "no"):
         try:
             from sentinelseo.updater import self_update
             self_update()
@@ -358,12 +418,14 @@ def main() -> None:
         threading.Thread(target=install_chromium_sync, daemon=True).start()
 
     port = _stable_port()
+    print(f"[scrawly] backend starting on port {port}", flush=True)
     server = uvicorn.Server(uvicorn.Config(app, host="127.0.0.1", port=port, log_level="warning"))
     threading.Thread(target=server.run, daemon=True).start()
 
     url = f"http://127.0.0.1:{port}/"
     if not _wait_for_http(url):
         sys.exit("[scrawly] the local backend didn't start in time.")
+    print("[scrawly] backend ready", flush=True)
 
     # 4) Open the native GUI window (blocks until closed).
     try:
@@ -379,11 +441,26 @@ def main() -> None:
     # Persist storage (not private/ephemeral) so UI preferences (and the managed
     # edition's signed-in session) survive across launches.
     icon = Path(__file__).resolve().parents[2] / "assets" / "icons" / "scrawly.ico"
-    webview.start(private_mode=False, storage_path=str(data_dir / "webview"),
-                  icon=str(icon) if icon.is_file() else None,
-                  func=_apply_windows_window_icon)
+    print("[scrawly] opening window", flush=True)
+    try:
+        webview.start(private_mode=False, storage_path=str(data_dir / "webview"),
+                      icon=str(icon) if icon.is_file() else None,
+                      func=_apply_windows_window_icon)
+    except Exception as exc:  # noqa: BLE001 (show the error instead of closing silently)
+        log.exception("desktop.window_failed", error=str(exc))
+        _message_box("Scrawly could not open its window.\n\n" + str(exc)
+                     + "\n\nDetails: " + str(data_dir / "launcher.log"))
+        return
+    print("[scrawly] window closed", flush=True)
     server.should_exit = True
 
 
 if __name__ == "__main__":
-    main()
+    _ensure_streams()
+    try:
+        main()
+    except BaseException as exc:  # noqa: BLE001 (a console-free launch must explain itself)
+        traceback.print_exc()
+        _message_box("Scrawly could not start.\n\n" + str(exc)
+                     + "\n\nDetails: " + str(_app_data_dir() / "launcher.log"))
+        raise

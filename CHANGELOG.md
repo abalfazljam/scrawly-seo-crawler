@@ -2,6 +2,19 @@
 
 All notable changes to Scrawly. Versions follow [Semantic Versioning](https://semver.org/).
 
+## 1.2.1 (2026-12) — Windows launch fix
+
+### Highlights
+
+- **The installed app opens again from the Start Menu and desktop shortcuts.** The
+  shortcut now starts a small launcher, which gives Python a log file before the app
+  imports. Without it, a missing error stream closed the app before the window appeared.
+- **A second launch no longer fails silently.** It shows “Scrawly is already open”
+  instead of a hidden WebView2 conflict.
+- **Startup errors are visible.** They are written to `%APPDATA%\Scrawly\launcher.log`
+  and shown in a short message box.
+- **Offline installs skip the update check at launch**, so they never wait for the network.
+
 ## 1.2.0 (2026-12) — Offline Windows setup
 
 ### Highlights
