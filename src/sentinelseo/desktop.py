@@ -52,7 +52,7 @@ def _set_windows_app_id() -> None:
         return
     try:
         import ctypes
-        ctypes.windll.shell32.SetCurrentProcessExplicitAppUserModelID(
+        ctypes.windll.shell32.SetCurrentProcessExplicitAppUserModelID(  # type: ignore[attr-defined]
             "Scrawly.SeoCrawler.Desktop")
     except Exception:  # noqa: BLE001 (cosmetic only)
         pass
@@ -73,8 +73,8 @@ def _apply_windows_window_icon(timeout: float = 20.0) -> None:
     import ctypes
     from ctypes import wintypes
 
-    user32 = ctypes.WinDLL("user32", use_last_error=True)
-    kernel32 = ctypes.WinDLL("kernel32", use_last_error=True)
+    user32 = ctypes.WinDLL("user32", use_last_error=True)  # type: ignore[attr-defined]
+    kernel32 = ctypes.WinDLL("kernel32", use_last_error=True)  # type: ignore[attr-defined]
     WM_SETICON, ICON_SMALL, ICON_BIG = 0x0080, 0, 1
     IMAGE_ICON, LR_LOADFROMFILE = 1, 0x10
 
@@ -92,7 +92,7 @@ def _apply_windows_window_icon(timeout: float = 20.0) -> None:
     pid = kernel32.GetCurrentProcessId()
     found: list[int] = []
 
-    @ctypes.WINFUNCTYPE(wintypes.BOOL, wintypes.HWND, wintypes.LPARAM)  # type: ignore[untyped-decorator]
+    @ctypes.WINFUNCTYPE(wintypes.BOOL, wintypes.HWND, wintypes.LPARAM)  # type: ignore[untyped-decorator, attr-defined]
     def _collect(hwnd: int, _param: int) -> bool:
         wnd_pid = wintypes.DWORD()
         user32.GetWindowThreadProcessId(hwnd, ctypes.byref(wnd_pid))
