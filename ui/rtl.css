@@ -19,7 +19,7 @@ html[dir="rtl"] .global-nav {
 
 html[dir="rtl"] .global-nav .nav-icon.active::before {
   left: auto;
-  right: -8px;
+  right: 0; /* inside the viewport: -8px created a horizontal scrollbar in RTL */
 }
 
 /* Top bar separators flip with the tab row. */
@@ -62,6 +62,27 @@ html[dir="rtl"] .toast-stack,
 html[dir="rtl"] .toast-container {
   right: auto;
   left: var(--space-4);
+}
+
+/* The assistant bubble moves to the bottom-left in RTL, so it never covers
+   the icons in the right-hand rail. The chat panel opens on the same side. */
+html[dir="rtl"] .ai-root {
+  right: auto;
+  left: 20px;
+}
+html[dir="rtl"] .ai-panel {
+  right: auto;
+  left: 0;
+}
+html[dir="rtl"] .ai-opt {
+  text-align: right;
+}
+
+/* Latin sentences inside the Persian page keep their full stop on the right
+   side of the sentence, not at the start. Persian text is unaffected. */
+html[dir="rtl"] p,
+html[dir="rtl"] li {
+  unicode-bidi: plaintext;
 }
 
 /* Inputs that expect technical values keep their natural alignment. */

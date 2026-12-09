@@ -3,10 +3,11 @@ Scrawly — Windows
 
 Scrawly was installed to:  %USERPROFILE%\Scrawly
 
-Open it from the Start Menu or the Desktop shortcut. The first launch takes a
-little longer while the crawler browser finishes downloading.
+Open it from the Start Menu or the Desktop shortcut. Everything Scrawly needs
+(Python and the crawler browser) is already installed; the first launch makes no
+internet downloads.
 
-The interface is Persian by default. Use the EN button in the left rail, or
+The interface is Persian by default. Use the EN button in the side rail, or
 Settings > Language, to switch to English. The فا button switches back.
 
 --------------------------------------------------------------
@@ -16,8 +17,8 @@ Scrawly — ویندوز
 
 Scrawly در این مسیر نصب شد:  %USERPROFILE%\Scrawly
 
-آن را از منوی Start یا میان‌بر دسکتاپ باز کنید. اجرای نخست کمی بیشتر طول
-می‌کشد تا مرورگر خزنده کامل دانلود شود.
+آن را از منوی Start یا میان‌بر دسکتاپ باز کنید. همه چیز از پیش نصب شده است
+(Python و مرورگر خزنده)؛ اجرای نخست به دانلود اینترنت نیاز ندارد.
 
 رابط پیش‌فرض فارسی است. با دکمه EN در نوار کناری یا تنظیمات > زبان به انگلیسی
 بروید. دکمه فا شما را به فارسی برمی‌گرداند.

@@ -46,6 +46,78 @@ def _app_data_dir() -> Path:
     return base
 
 
+def _set_windows_app_id() -> None:
+    """A stable taskbar identity for the app, independent of python.exe."""
+    if os.name != "nt":
+        return
+    try:
+        import ctypes
+        ctypes.windll.shell32.SetCurrentProcessExplicitAppUserModelID(
+            "Scrawly.SeoCrawler.Desktop")
+    except Exception:  # noqa: BLE001 (cosmetic only)
+        pass
+
+
+def _apply_windows_window_icon(timeout: float = 20.0) -> None:
+    """Show the Scrawly icon in the title bar, taskbar and Alt-Tab.
+
+    ``webview.start(icon=...)`` sets it, but older builds ignored the icon on
+    Windows and the window kept the python.exe icon. This finds the app window
+    after it opens and replaces both its small and large icons with the bundled
+    .ico."""
+    if os.name != "nt":
+        return
+    icon = Path(__file__).resolve().parents[2] / "assets" / "icons" / "scrawly.ico"
+    if not icon.is_file():
+        return
+    import ctypes
+    from ctypes import wintypes
+
+    user32 = ctypes.WinDLL("user32", use_last_error=True)
+    kernel32 = ctypes.WinDLL("kernel32", use_last_error=True)
+    WM_SETICON, ICON_SMALL, ICON_BIG = 0x0080, 0, 1
+    IMAGE_ICON, LR_LOADFROMFILE = 1, 0x10
+
+    user32.LoadImageW.restype = wintypes.HANDLE
+    user32.LoadImageW.argtypes = [wintypes.HINSTANCE, wintypes.LPCWSTR, wintypes.UINT,
+                                  ctypes.c_int, ctypes.c_int, wintypes.UINT]
+    user32.SendMessageW.restype = wintypes.LPARAM
+    user32.SendMessageW.argtypes = [wintypes.HWND, wintypes.UINT,
+                                    wintypes.WPARAM, wintypes.LPARAM]
+    small = user32.LoadImageW(None, str(icon), IMAGE_ICON, 16, 16, LR_LOADFROMFILE)
+    big = user32.LoadImageW(None, str(icon), IMAGE_ICON, 32, 32, LR_LOADFROMFILE)
+    if not small and not big:
+        return
+
+    pid = kernel32.GetCurrentProcessId()
+    found: list[int] = []
+
+    @ctypes.WINFUNCTYPE(wintypes.BOOL, wintypes.HWND, wintypes.LPARAM)
+    def _collect(hwnd: int, _param: int) -> bool:
+        wnd_pid = wintypes.DWORD()
+        user32.GetWindowThreadProcessId(hwnd, ctypes.byref(wnd_pid))
+        if wnd_pid.value != pid or not user32.IsWindowVisible(hwnd):
+            return True
+        length = user32.GetWindowTextLengthW(hwnd)
+        if length:
+            title = ctypes.create_unicode_buffer(length + 1)
+            user32.GetWindowTextW(hwnd, title, length + 1)
+            if "scrawly" in title.value.lower():
+                found.append(hwnd)
+        return True
+
+    end = time.time() + timeout
+    while time.time() < end and not found:
+        user32.EnumWindows(_collect, 0)
+        if not found:
+            time.sleep(0.25)
+    for hwnd in found:
+        if small:
+            user32.SendMessageW(hwnd, WM_SETICON, ICON_SMALL, small)
+        if big:
+            user32.SendMessageW(hwnd, WM_SETICON, ICON_BIG, big)
+
+
 def _free_port() -> int:
     with socket.socket() as s:
         s.bind(("127.0.0.1", 0))
@@ -240,7 +312,14 @@ class _DesktopApi:
 
 
 def main() -> None:
-    # 0) Settings from the .env file in the Scrawly folder (e.g. SCRAWLY_AUTO_UPDATE,
+    # 0) Offline installs ship the crawler browser inside the app folder. Point
+    #    Playwright at it before anything imports the browser module, so no
+    #    download is attempted on a machine without internet.
+    bundled_browsers = Path(__file__).resolve().parents[2] / "browsers"
+    if bundled_browsers.is_dir():
+        os.environ.setdefault("PLAYWRIGHT_BROWSERS_PATH", str(bundled_browsers))
+
+    # 0b) Settings from the .env file in the Scrawly folder (e.g. SCRAWLY_AUTO_UPDATE,
     #    SCRAWLY_DATA_DIR), loaded first so every step below sees them. Values
     #    already set in the environment win.
     from dotenv import load_dotenv
@@ -273,8 +352,10 @@ def main() -> None:
     # Make sure the browser used for PDF reports, screenshots and JS rendering
     # matches the installed Playwright (an update can leave it missing). Runs in
     # the background so the window opens immediately; quick when nothing's needed.
-    from sentinelseo.crawl.browser import install_chromium_sync
-    threading.Thread(target=install_chromium_sync, daemon=True).start()
+    # Offline installs already ship the browser: don't probe or download there.
+    if not bundled_browsers.is_dir():
+        from sentinelseo.crawl.browser import install_chromium_sync
+        threading.Thread(target=install_chromium_sync, daemon=True).start()
 
     port = _stable_port()
     server = uvicorn.Server(uvicorn.Config(app, host="127.0.0.1", port=port, log_level="warning"))
@@ -291,12 +372,16 @@ def main() -> None:
         sys.exit("[scrawly] pywebview isn't installed.\n"
                  "  macOS/Windows:  pip install pywebview\n"
                  "  Linux: also install a webview backend (see docs/DESKTOP.md)")
+    _set_windows_app_id()
     api = _DesktopApi(port)
     api._window = webview.create_window(
         "Scrawly", url, width=1360, height=900, min_size=(1024, 700), js_api=api)
     # Persist storage (not private/ephemeral) so UI preferences (and the managed
     # edition's signed-in session) survive across launches.
-    webview.start(private_mode=False, storage_path=str(data_dir / "webview"))
+    icon = Path(__file__).resolve().parents[2] / "assets" / "icons" / "scrawly.ico"
+    webview.start(private_mode=False, storage_path=str(data_dir / "webview"),
+                  icon=str(icon) if icon.is_file() else None,
+                  func=_apply_windows_window_icon)
     server.should_exit = True
 
 

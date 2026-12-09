@@ -2,6 +2,20 @@
 
 All notable changes to Scrawly. Versions follow [Semantic Versioning](https://semver.org/).
 
+## 1.2.0 (2026-12) — Offline Windows setup
+
+### Highlights
+
+- **The Windows setup no longer downloads anything.** Python, every library and the
+  crawler browser are inside `Scrawly-<version>-Windows-Setup.exe`. The install works on
+  a computer without internet and finishes in one step.
+- **More of the Persian interface is translated.** The Add-a-website wizard (steps,
+  connection methods, WordPress connector and done screen) is now fully Persian.
+- **The AI chat button no longer covers the icon rail.** In the right-to-left layout it
+  sits at the bottom-left, away from the navigation icons.
+- **The real Scrawly icon** shows in the window title bar, the taskbar and Alt-Tab,
+  instead of the Python icon.
+
 ## 1.1.0 (2026-12) — Persian / bilingual edition
 
 ### Highlights

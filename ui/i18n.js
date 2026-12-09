@@ -102,6 +102,7 @@ const FA = {
   'Disabled': 'غیرفعال',
   'Unknown': 'نامشخص',
   'Not set': 'تعیین نشده',
+  'not set': 'تعیین نشده',
   'Not configured': 'پیکربندی نشده',
   'Not connected': 'متصل نیست',
   'not connected': 'متصل نیست',
@@ -249,6 +250,47 @@ const FA = {
   'just now': 'همین حالا',
   'New Client': 'مشتری جدید',
   'Client': 'مشتری',
+  'Done': 'پایان',
+  'Connect': 'اتصال',
+  'Add a website': 'افزودن وب‌سایت',
+  'Name it and paste its URL. Scrawly detects the tech stack automatically and picks the best way to connect.':
+    'یک نام برایش بگذارید و نشانی‌اش را جای‌گذاری کنید. Scrawly فناوری سایت را خودکار تشخیص می‌دهد و بهترین روش اتصال را انتخاب می‌کند.',
+  'Site URL': 'نشانی سایت',
+  'Connect the site': 'اتصال سایت',
+  'Choose how Scrawly reaches': 'انتخاب روش دسترسی Scrawly به',
+  'is ready': 'آماده است',
+  'Run the first audit now, or come back any time from the Clients screen.':
+    'همین حالا نخستین بازرسی را اجرا کنید، یا هر زمان از صفحه مشتریان برگردید.',
+  'Back to Clients': 'بازگشت به مشتریان',
+  'Run first audit →': 'اجرای نخستین بازرسی →',
+  'Detecting…': 'در حال تشخیص…',
+  'Checking…': 'در حال بررسی…',
+  'Connection key': 'کلید اتصال',
+  'File': 'فایل',
+  'Contents': 'محتوا',
+  'loading token…': 'در حال بارگذاری توکن…',
+  '✓ Ownership verified': '✓ مالکیت تأیید شد',
+  '✓ Ready to audit': '✓ آماده بازرسی',
+  'Detected:': 'تشخیص:',
+  'settings picked for you': 'تنظیم‌ها برای شما انتخاب شد',
+  'Checking what the site is built with…': 'در حال بررسی فناوری ساخت سایت…',
+  'Read-only deep audit.': 'بازرسی عمیق فقط‌خواندنی.',
+  'Scrawly maps the architecture from the sitemap, then runs 250+ technical-SEO, GEO & crawlability checks on every page. Works on any tech stack - nothing is installed and nothing is written to the site.':
+    'Scrawly معماری سایت را از نقشه سایت استخراج می‌کند، سپس بیش از ۲۵۰ بررسی سئوی فنی، GEO و قابلیت خزش را روی هر صفحه اجرا می‌کند. روی هر فناوری کار می‌کند؛ چیزی نصب نمی‌شود و چیزی در سایت نوشته نمی‌شود.',
+  'Guarded fixes & the agentic layer need write access - add the WordPress Connector (or another write method) any time to unlock them.':
+    'اصلاح‌های ایمن و لایه عامل هوشمند به دسترسی نوشتن نیاز دارند؛ هر زمان اتصال‌دهنده وردپرس (یا روش نوشتن دیگری) را اضافه کنید تا فعال شوند.',
+  'In wp-admin → Plugins → Add New → Upload Plugin, upload and Activate.':
+    'در wp-admin ← افزونه‌ها ← افزودن ← بارگذاری افزونه، فایل را بارگذاری و فعال کنید.',
+  'Open the Scrawly menu, copy the Connection Key, paste below.':
+    'منوی Scrawly را باز کنید، کلید اتصال را کپی کنید و پایین جای‌گذاری کنید.',
+  'Prove you control': 'اثبات کنترل شما بر',
+  'by placing a verification file at its root. Universal - works on any host.':
+    'با گذاشتن یک فایل تأیید در ریشه آن. جهانی؛ روی هر میزبان کار می‌کند.',
+  'Or add this meta tag to your homepage head:': 'یا این متاتگ را به head صفحه اصلی اضافه کنید:',
+  '⬇ Download plugin (.zip)': '⬇ دانلود افزونه (.zip)',
+  '6 KB · single file': '۶ کیلوبایت · یک فایل',
+  'Could not connect. Check the URL and key.': 'اتصال ممکن نشد. نشانی و کلید را بررسی کنید.',
+  'Enter a valid Site URL starting with https://': 'نشانی سایت معتبر وارد کنید که با https:// شروع شود',
 
   // ---- crawl wizard / configuration -------------------------------------
   'Start Crawl 🚀': 'شروع خزش 🚀',
@@ -947,6 +989,14 @@ const PHRASE_RULES = [
   [/^Showing (\d+) of (\d+)$/i, (m, a, b) => `نمایش ${a} از ${b}`],
   [/^Version (.+)$/i, (m, v) => `نسخه ${v}`],
   [/^(\d+)\s*%\s+of\s+pages$/i, (m, n) => `${n}٪ صفحه‌ها`],
+  [/^· (\d+)% · settings picked for you$/i,
+    (m, n) => `· ${n}٪ · تنظیم‌ها برای شما انتخاب شد`],
+  [/^Audit-ready · (.+)$/,
+    (m, label) => `آماده بازرسی · ${FA[label] || label}`],
+  [/^✓ Connected to WordPress(?: ([\d.]+))?(?: · SEO: (.+?))?(?: · fixes (enabled|disabled on site))?$/,
+    (m, version, seo, fixes) => `✓ به وردپرس متصل شد${version ? ' ' + version : ''}` +
+      `${seo ? ` · سئو: ${seo}` : ''}` +
+      `${fixes ? ` · اصلاح‌ها ${fixes === 'enabled' ? 'فعال' : 'غیرفعال در سایت'}` : ''}`],
 ];
 
 const ATTRS = ['title', 'placeholder', 'aria-label', 'alt'];

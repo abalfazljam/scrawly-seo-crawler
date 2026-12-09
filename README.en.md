@@ -62,14 +62,15 @@ and download the package for your system:
 
 | System | File | Notes |
 |---|---|---|
-| **Windows** | `Scrawly-<version>-Windows-Setup.exe` | Windows setup wizard |
+| **Windows** | `Scrawly-<version>-Windows-Setup.exe` | Windows setup, fully offline |
 | **Windows** | `Scrawly-<version>-Windows-Portable.zip` | Portable package with `install.bat` |
 | **macOS** | `Scrawly-<version>-macOS.zip` | Contains `install.command` |
 | **Linux** | `Scrawly-<version>-Linux.tar.gz` | Contains `install.sh` |
 
-The Windows setup checks for git and Python 3.11+ (and installs them with winget when
-missing), places Scrawly in `%USERPROFILE%\Scrawly`, creates its private Python
-environment, and adds Start Menu and Desktop shortcuts.
+The Windows setup is **fully offline**: Python, every library and the crawler browser
+are inside the `.exe`, so the install makes no downloads and works without internet.
+It places Scrawly in `%USERPROFILE%\Scrawly` and adds Start Menu and Desktop shortcuts.
+The setup is several hundred MB because everything is inside it.
 
 ### Install in one line
 
@@ -107,7 +108,7 @@ troubleshooting: **[docs/DESKTOP.md](docs/DESKTOP.md)**.
 ### Change the language
 
 - Persian is the default, with a right-to-left layout.
-- The `EN` button in the left rail, or **Settings → Language**, switches the interface
+- The `EN` button in the side rail, or **Settings → Language**, switches the interface
   to English immediately. The choice is remembered.
 - The `فا` button switches back to Persian.
 - Persian documentation: [README.md](README.md).

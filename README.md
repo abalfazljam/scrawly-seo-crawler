@@ -63,14 +63,15 @@ macOS، Windows و Linux است. یک وب‌سایت را خزش می‌کند�
 
 | سیستم | فایل | توضیح |
 |---|---|---|
-| **Windows** | `Scrawly-<version>-Windows-Setup.exe` | نصب‌کننده ویندوز (ویزارد نصب) |
+| **Windows** | `Scrawly-<version>-Windows-Setup.exe` | نصب‌کننده ویندوز، کاملاً آفلاین |
 | **Windows** | `Scrawly-<version>-Windows-Portable.zip` | بسته قابل حمل با `install.bat` |
 | **macOS** | `Scrawly-<version>-macOS.zip` | شامل `install.command` |
 | **Linux** | `Scrawly-<version>-Linux.tar.gz` | شامل `install.sh` |
 
-نصب‌کنندهٔ ویندوز به‌طور خودکار git و Python 3.11+ را بررسی می‌کند (و در صورت
-نبود با winget نصب می‌کند)، Scrawly را در `%USERPROFILE%\Scrawly` می‌گذارد،
-محیط خصوصی Python را می‌سازد و میان‌بر Start Menu و Desktop اضافه می‌کند.
+نصب‌کنندهٔ ویندوز **کاملاً آفلاین** است: Python، همه کتابخانه‌ها و مرورگر خزنده
+همراه فایل ستاپ هستند؛ هنگام نصب هیچ چیزی دانلود نمی‌شود. Scrawly را در
+`%USERPROFILE%\Scrawly` می‌گذارد و میان‌بر Start Menu و Desktop می‌سازد. حجم این
+ستاپ چند صد مگابایت است، چون همه چیز درون آن است.
 
 ### نصب با یک فرمان
 
@@ -108,7 +109,7 @@ python3 scripts/install.py        # Windows: py scripts\install.py
 ### تغییر زبان
 
 - پیش‌فرض همه‌چیز **فارسی و راست‌چین** است.
-- دکمه `EN` در نوار کناری چپ، یا گزینه **زبان** در صفحه **تنظیمات**، رابط را
+- دکمه `EN` در نوار کناری، یا گزینه **زبان** در صفحه **تنظیمات**، رابط را
   فوراً به انگلیسی تغییر می‌دهد. انتخاب شما ذخیره می‌شود.
 - دکمه `فا` شما را به فارسی برمی‌گرداند.
 - نسخه انگلیسی توضیحات: [README.en.md](README.en.md).

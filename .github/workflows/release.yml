@@ -47,7 +47,7 @@ jobs:
 
       - uses: actions/setup-python@v7
         with:
-          python-version: "3.12"
+          python-version: "3.13"
 
       - uses: actions/setup-node@v7
         with:
@@ -60,11 +60,18 @@ jobs:
           npm --prefix ui ci
           npm --prefix ui run build
 
+      - name: Install the app, packages and crawler browser
+        run: |
+          python -m venv .build-venv
+          .build-venv\Scripts\python -m pip install --upgrade pip
+          .build-venv\Scripts\python -m pip install -e ".[desktop]"
+          .build-venv\Scripts\python -m playwright install chromium
+
       - name: Install NSIS
         run: choco install nsis -y --no-progress
 
-      - name: Build the Windows setup wizard
-        run: python scripts/build_windows_installer.py
+      - name: Build the offline Windows setup
+        run: .build-venv\Scripts\python scripts/build_offline_windows.py --venv .build-venv
 
       - uses: actions/upload-artifact@v4
         with:
@@ -89,18 +96,22 @@ jobs:
           files: dist-release/*
           generate_release_notes: true
           body: |
-            ## Scrawly 1.1.0 — Persian / bilingual edition
+            ## Scrawly 1.2.0 — offline Windows setup
 
-            - Persian interface, right-to-left by default.
-            - Switch to English with the `EN` button, or Settings → Language.
+            - The Windows setup is fully offline: Python and the crawler browser are inside it.
+            - The Add-a-website wizard is now fully Persian.
+            - The AI chat button no longer covers the icon rail in the RTL layout.
+            - The real Scrawly icon shows in the window and taskbar.
             - Installable packages for Windows, macOS and Linux.
 
             ---
 
-            ## Scrawly ۱.۱.۰ — نسخه فارسی و دوزبانه
+            ## Scrawly ۱.۲.۰ — نسخه نصبی آفلاین ویندوز
 
-            - رابط کاربری کاملاً فارسی و راست‌چین به‌صورت پیش‌فرض.
-            - تغییر به انگلیسی با دکمه `EN` یا تنظیمات ← زبان.
+            - ستاپ ویندوز کاملاً آفلاین است: Python و مرورگر خزنده همراه آن هستند.
+            - ویزارد «افزودن وب‌سایت» کاملاً فارسی شد.
+            - دکمه گفتگو با هوش مصنوعی دیگر روی آیکن‌های نوار کناری نمی‌افتد.
+            - آیکن واقعی Scrawly در پنجره و نوار وظیفه نمایش داده می‌شود.
             - بسته‌های نصبی برای Windows، macOS و Linux.
 
             فایل‌های نصبی را از بخش Assets همین صفحه دانلود کنید. راهنمای کامل در

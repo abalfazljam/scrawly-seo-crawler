@@ -148,7 +148,7 @@ export class ClientWizard {
       url_only: () => `
         <div class="cw-mp">
           <p><b>Read-only deep audit.</b> Scrawly maps the architecture from the sitemap, then runs
-          250+ technical-SEO, GEO &amp; crawlability checks on every page. Works on <em>any</em> tech
+          250+ technical-SEO, GEO &amp; crawlability checks on every page. Works on any tech
           stack - nothing is installed and nothing is written to the site.</p>
           <p class="cw-note">Guarded fixes &amp; the agentic layer need write access - add the WordPress
           Connector (or another write method) any time to unlock them.</p>
@@ -159,8 +159,8 @@ export class ClientWizard {
           <ol class="cw-steps">
             <li><button type="button" class="btn btn-secondary btn-sm" id="cw-plugin-dl">⬇ Download plugin (.zip)</button>
               <span class="cw-hint">6 KB · single file</span></li>
-            <li>In <strong>wp-admin → Plugins → Add New → Upload Plugin</strong>, upload &amp; <strong>Activate</strong>.</li>
-            <li>Open the <strong>Scrawly</strong> menu, copy the <strong>Connection Key</strong>, paste below.</li>
+            <li>In wp-admin → Plugins → Add New → Upload Plugin, upload and Activate.</li>
+            <li>Open the Scrawly menu, copy the Connection Key, paste below.</li>
           </ol>
           <div class="form-group"><label>Site URL</label>
             <input type="url" id="cw-wp-url" value="${esc(site)}"></div>
@@ -206,7 +206,8 @@ export class ClientWizard {
             <code class="mono">${esc(t.path)}</code></div>
           <div class="cw-vf-file"><span class="cw-vf-label">Contents</span>
             <code class="mono">${esc(t.token)}</code></div>
-          <p class="cw-note">Or add <code>&lt;meta name="scrawly-verify" content="${esc(t.token)}"&gt;</code> to your homepage <code>&lt;head&gt;</code>.</p>`;
+          <p class="cw-note">Or add this meta tag to your homepage head:</p>
+          <code class="mono">&lt;meta name="scrawly-verify" content="${esc(t.token)}"&gt;</code>`;
       } catch { /* ignore */ }
       $('#cw-verify')?.addEventListener('click', () => this.verifyFile());
     }
