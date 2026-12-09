@@ -1,0 +1,109 @@
+name: release
+
+# Build the installable packages for Windows, macOS and Linux and attach them to
+# the GitHub release for the tag. Also creates the Windows Setup.exe wizard.
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  packages:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "20"
+          cache: npm
+          cache-dependency-path: ui/package-lock.json
+
+      - name: Build the interface
+        run: |
+          npm --prefix ui ci
+          npm --prefix ui run build
+
+      - name: Build macOS, Linux and portable Windows packages
+        run: python scripts/build_release.py
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: packages
+          path: dist-release/*
+          if-no-files-found: error
+
+  windows-setup:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "20"
+          cache: npm
+          cache-dependency-path: ui/package-lock.json
+
+      - name: Build the interface
+        run: |
+          npm --prefix ui ci
+          npm --prefix ui run build
+
+      - name: Install NSIS
+        run: choco install nsis -y --no-progress
+
+      - name: Build the Windows setup wizard
+        run: python scripts/build_windows_installer.py
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: windows-setup
+          path: dist-release/*Windows-Setup.exe
+          if-no-files-found: error
+
+  publish:
+    needs: [packages, windows-setup]
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/download-artifact@v4
+        with:
+          path: dist-release
+          merge-multiple: true
+
+      - name: Publish the release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: dist-release/*
+          generate_release_notes: true
+          body: |
+            ## Scrawly 1.1.0 — Persian / bilingual edition
+
+            - Persian interface, right-to-left by default.
+            - Switch to English with the `EN` button, or Settings → Language.
+            - Installable packages for Windows, macOS and Linux.
+
+            ---
+
+            ## Scrawly ۱.۱.۰ — نسخه فارسی و دوزبانه
+
+            - رابط کاربری کاملاً فارسی و راست‌چین به‌صورت پیش‌فرض.
+            - تغییر به انگلیسی با دکمه `EN` یا تنظیمات ← زبان.
+            - بسته‌های نصبی برای Windows، macOS و Linux.
+
+            فایل‌های نصبی را از بخش Assets همین صفحه دانلود کنید. راهنمای کامل در
+            [README.md](https://github.com/abalfazljam/scrawly-seo-crawler#نصب) است.
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

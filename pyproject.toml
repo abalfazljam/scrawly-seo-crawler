@@ -1,6 +1,6 @@
 [project]
 name = "sentinelseo"
-version = "1.0.0"
+version = "1.1.0"
 description = "Scrawly: free, open-source technical SEO and GEO crawler and site audit tool (a free alternative to paid desktop SEO crawlers), with safe, reversible WordPress fixes."
 readme = "README.md"
 requires-python = ">=3.11"
@@ -8,7 +8,7 @@ license = "MIT"
 license-files = ["LICENSE"]
 authors = [{ name = "Ilias Sami", email = "me@iliassami.com" }]
 maintainers = [{ name = "Ilias Sami", email = "me@iliassami.com" }]
-keywords = ["seo", "technical-seo", "seo-crawler", "seo-audit", "site-audit", "geo", "generative-engine-optimization", "aeo", "llms-txt", "core-web-vitals", "wordpress", "screaming-frog-alternative", "sitebulb-alternative"]
+keywords = ["seo", "technical-seo", "seo-crawler", "seo-audit", "site-audit", "geo", "generative-engine-optimization", "aeo", "llms-txt", "core-web-vitals", "wordpress", "screaming-frog-alternative", "sitebulb-alternative", "persian", "farsi", "rtl", "bilingual"]
 classifiers = [
   "Development Status :: 5 - Production/Stable",
   "Environment :: MacOS X",
@@ -45,11 +45,11 @@ dev = [ "pytest>=8.1.1", "pytest-asyncio>=0.23.5", "respx>=0.21.1", "mypy==2.4.0
 desktop = [ "pywebview>=5.0", "uvicorn>=0.29.0",]
 
 [project.urls]
-Homepage = "https://iliassami.github.io/scrawly-seo-crawler/"
-Repository = "https://github.com/IliasSami/scrawly-seo-crawler"
-Documentation = "https://github.com/IliasSami/scrawly-seo-crawler#readme"
-Issues = "https://github.com/IliasSami/scrawly-seo-crawler/issues"
-Changelog = "https://github.com/IliasSami/scrawly-seo-crawler/blob/main/CHANGELOG.md"
+Homepage = "https://github.com/abalfazljam/scrawly-seo-crawler"
+Repository = "https://github.com/abalfazljam/scrawly-seo-crawler"
+Documentation = "https://github.com/abalfazljam/scrawly-seo-crawler#readme"
+Issues = "https://github.com/abalfazljam/scrawly-seo-crawler/issues"
+Changelog = "https://github.com/abalfazljam/scrawly-seo-crawler/blob/main/CHANGELOG.md"
 Author = "https://iliassami.com/"
 
 [tool.mypy]

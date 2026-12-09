@@ -2,6 +2,22 @@
 
 All notable changes to Scrawly. Versions follow [Semantic Versioning](https://semver.org/).
 
+## 1.1.0 (2026-12) — Persian / bilingual edition
+
+### Highlights
+
+- **Full Persian interface, right-to-left by default.** The whole app shell, navigation,
+  dashboard, wizard, settings, reports hub, compare, explorer, issues, resources, titles,
+  agentic, integrations, assistant and feedback surfaces are translated (734 UI phrases).
+- **Bilingual switch.** Use the `EN` / `فا` button in the left rail, or **Settings → Language**.
+  The choice is remembered and the layout flips between RTL and LTR immediately.
+- **Persian typeface.** Vazirmatn is bundled with the interface, so the app stays readable
+  offline.
+- **Installable releases for Windows, macOS and Linux.** A Windows setup wizard (`Setup.exe`),
+  portable packages per OS, plus the one-line installers. A release workflow builds them on
+  every version tag.
+- **Bilingual README:** Persian by default, English in [README.en.md](README.en.md).
+
 ## 1.0.0 (2026-10)
 
 The first public release of **Scrawly Free**: a free, open-source technical SEO and GEO

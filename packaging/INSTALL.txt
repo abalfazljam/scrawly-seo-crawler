@@ -1,0 +1,26 @@
+Scrawly — Windows
+=================
+
+Scrawly was installed to:  %USERPROFILE%\Scrawly
+
+Open it from the Start Menu or the Desktop shortcut. The first launch takes a
+little longer while the crawler browser finishes downloading.
+
+The interface is Persian by default. Use the EN button in the left rail, or
+Settings > Language, to switch to English. The فا button switches back.
+
+--------------------------------------------------------------
+
+Scrawly — ویندوز
+=================
+
+Scrawly در این مسیر نصب شد:  %USERPROFILE%\Scrawly
+
+آن را از منوی Start یا میان‌بر دسکتاپ باز کنید. اجرای نخست کمی بیشتر طول
+می‌کشد تا مرورگر خزنده کامل دانلود شود.
+
+رابط پیش‌فرض فارسی است. با دکمه EN در نوار کناری یا تنظیمات > زبان به انگلیسی
+بروید. دکمه فا شما را به فارسی برمی‌گرداند.
+
+Project / پروژه:
+https://github.com/abalfazljam/scrawly-seo-crawler

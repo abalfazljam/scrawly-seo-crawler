@@ -1,6 +1,9 @@
 import '@fontsource-variable/inter';
+import '@fontsource-variable/vazirmatn';
+import './rtl.css';
 import * as d3 from 'd3';
 import { createThemeToggle, initTheme } from './theme.js';
+import { initI18n, createLanguageToggle, getLanguage, setLanguage } from './i18n.js';
 import { startApp, ownerKey, onCrawlFinished } from './edition.js';
 import { routeExternalLinks, openExternal, saveDownload } from './components/external.js';
 import { PROJECT } from './components/help-rail.js';
@@ -29,6 +32,7 @@ const API_BASE = '/api';
 
 // Edition-specific behaviour lives in edition.js (imported first). External links
 // open in the user's browser.
+initI18n();
 routeExternalLinks();
 
 // Keyboard access for the icon rail and the view tabs (they are clickable divs):
@@ -242,14 +246,29 @@ initTheme();
   const rail = document.querySelector('.global-nav');
   const settingsBtn = document.getElementById('nav-btn-settings');
   const toggle = createThemeToggle();
+  const langToggle = createLanguageToggle();
   toggle.classList.add('rail-toggle');
   if (rail && settingsBtn) {
     settingsBtn.style.marginTop = '0';
-    toggle.style.marginTop = 'auto';
+    langToggle.style.marginTop = 'auto';
+    toggle.style.marginTop = '0';
     rail.insertBefore(toggle, settingsBtn);
+    rail.insertBefore(langToggle, toggle);
   } else {
+    document.getElementById('topbar-actions')?.appendChild(langToggle);
     document.getElementById('topbar-actions')?.appendChild(toggle);
   }
+})();
+
+// Language picker on the Settings page stays in sync with the rail switch.
+(() => {
+  const select = document.getElementById('set-language');
+  if (!select) return;
+  select.value = getLanguage();
+  select.addEventListener('change', () => setLanguage(select.value));
+  document.addEventListener('scrawly-languagechange', () => {
+    select.value = getLanguage();
+  });
 })();
 // Start with the top bar hidden until a project is opened.
 document.querySelector('.project-nav')?.classList.add('is-hidden');

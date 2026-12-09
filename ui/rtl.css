@@ -1,0 +1,108 @@
+/* Right-to-left layout for the Persian interface.
+   The shell uses flex, so direction: rtl flips the rail and the top bar
+   automatically. This file fixes explicit left/right decorations and keeps
+   code-like content (URLs, IDs) readable left-to-right. */
+
+html[dir="rtl"] {
+  direction: rtl;
+}
+
+html[dir="rtl"] body {
+  text-align: right;
+}
+
+/* The icon rail moves to the right edge. */
+html[dir="rtl"] .global-nav {
+  border-right: 0;
+  border-left: 1px solid var(--border-color);
+}
+
+html[dir="rtl"] .global-nav .nav-icon.active::before {
+  left: auto;
+  right: -8px;
+}
+
+/* Top bar separators flip with the tab row. */
+html[dir="rtl"] .pn-tabs {
+  border-left: 0;
+  border-right: 1px solid var(--border-color);
+  padding-left: 0;
+  padding-right: var(--space-3);
+  margin-left: 0;
+  margin-right: var(--space-1);
+}
+
+/* Inline code, URLs and identifiers stay left-to-right. */
+html[dir="rtl"] .mono,
+html[dir="rtl"] code,
+html[dir="rtl"] pre,
+html[dir="rtl"] .cc-url,
+html[dir="rtl"] .stbl-mono,
+html[dir="rtl"] .rv-url,
+html[dir="rtl"] .tag-origin,
+html[dir="rtl"] .cmp-url,
+html[dir="rtl"] input.mono,
+html[dir="rtl"] textarea.mono,
+html[dir="rtl"] .dr-addr {
+  direction: ltr;
+  text-align: left;
+  unicode-bidi: embed;
+}
+
+/* Drawer slides from the right in LTR; from the left in RTL. */
+html[dir="rtl"] .drawer-panel {
+  right: auto;
+  left: 0;
+  border-left: 0;
+  border-right: 1px solid var(--border-color);
+}
+
+/* Toasts and the floating assistant stay clear of the rail. */
+html[dir="rtl"] .toast-stack,
+html[dir="rtl"] .toast-container {
+  right: auto;
+  left: var(--space-4);
+}
+
+/* Inputs that expect technical values keep their natural alignment. */
+html[dir="rtl"] input[type="url"],
+html[dir="rtl"] input[type="email"],
+html[dir="rtl"] input[type="password"],
+html[dir="rtl"] input[type="text"].mono {
+  direction: ltr;
+  text-align: left;
+}
+
+/* Persian typeface. Vazirmatn is bundled with the interface (offline safe). */
+html[lang="fa"] body,
+html[lang="fa"] button,
+html[lang="fa"] input,
+html[lang="fa"] select,
+html[lang="fa"] textarea,
+html[lang="fa"] .btn {
+  font-family: 'Vazirmatn Variable', 'Vazirmatn', var(--font-sans), 'Segoe UI', Tahoma, sans-serif;
+}
+
+html[lang="fa"] h1,
+html[lang="fa"] h2,
+html[lang="fa"] h3 {
+  letter-spacing: 0;
+}
+
+/* Keep chart axes readable: numerics stay LTR inside the SVG. */
+html[dir="rtl"] .chart-card svg text {
+  direction: ltr;
+  unicode-bidi: plaintext;
+}
+
+/* Arrow icons that point right should point left in RTL. */
+html[dir="rtl"] .cmp-bar-arrow {
+  transform: scaleX(-1);
+}
+
+/* The language switch is a small text button. */
+.global-nav .lang-toggle {
+  font-weight: var(--weight-semibold);
+  font-size: var(--text-sm);
+  letter-spacing: 0.02em;
+}

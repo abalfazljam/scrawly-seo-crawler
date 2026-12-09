@@ -10,7 +10,7 @@ export const PROJECT = {
   author: 'Ilias Sami',
   site: 'https://iliassami.com/',
   email: 'me@iliassami.com',
-  repo: 'https://github.com/IliasSami/scrawly-seo-crawler',
+  repo: 'https://github.com/abalfazljam/scrawly-seo-crawler',
   license: 'MIT License',
 };
 

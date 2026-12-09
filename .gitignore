@@ -43,3 +43,6 @@ Scrawly.command
 Scrawly.bat
 scrawly.sh
 Scrawly.app/
+
+# Local release packages (uploaded as GitHub release assets, not committed)
+dist-release/

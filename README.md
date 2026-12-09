@@ -1,254 +1,290 @@
 <p align="center">
-  <img src="assets/icons/scrawly.png" width="112" height="112" alt="Scrawly logo">
+  <img src="assets/icons/scrawly.png" width="112" height="112" alt="لوگوی Scrawly">
 </p>
 
-<!-- mcp-name: io.github.IliasSami/scrawly -->
-
-<h1 align="center">Scrawly: the free, open-source SEO crawler and site audit tool</h1>
+<h1 align="center">Scrawly: خزنده و ابزار بازرسی سئوی رایگان و متن‌باز</h1>
 
 <p align="center">
-  <b>Free technical SEO, GEO and AI-search audits for any website.</b><br>
-  A free alternative to Screaming Frog and Sitebulb. No account, no page cap, no subscription.
+  <b>بازرسی رایگان سئوی فنی، GEO و جستجوی هوش مصنوعی برای هر وب‌سایت.</b><br>
+  جایگزینی رایگان برای Screaming Frog و Sitebulb. بدون حساب، بدون سقف صفحه، بدون اشتراک.
 </p>
 
 <p align="center">
-  <a href="LICENSE"><img alt="MIT License" src="https://img.shields.io/badge/license-MIT-6366f1"></a>
-  <img alt="macOS, Windows and Linux" src="https://img.shields.io/badge/platform-macOS%20%7C%20Windows%20%7C%20Linux-6366f1">
-  <img alt="250 SEO checks" src="https://img.shields.io/badge/checks-250-a855f7">
-  <a href="https://github.com/IliasSami/scrawly-seo-crawler/releases"><img alt="Latest release" src="https://img.shields.io/github/v/release/IliasSami/scrawly-seo-crawler?color=a855f7"></a>
+  <a href="README.en.md"><b>English</b></a> ·
+  <b>فارسی</b>
 </p>
-
-**Scrawly** is a free, open-source desktop SEO crawler and technical site audit tool for
-macOS, Windows and Linux. It crawls a website, runs **250 technical SEO, GEO (Generative
-Engine Optimization) and agentic-web checks** on every page, maps the site's architecture,
-and explains in plain language what to fix. For WordPress sites it can also apply safe,
-reversible fixes. Scrawly is created by **[Ilias Sami](https://iliassami.com/)** and released
-for the SEO community under the MIT License.
-
-> **In one sentence:** Scrawly is a free desktop app that audits any website for the
-> technical issues that affect Google rankings and AI-search visibility (ChatGPT,
-> Perplexity, Google AI Overviews), with no account and no page limit.
 
 <p align="center">
-  <img src="site/images/scrawly-free-seo-crawler-built-for-google-and-ai-search-hero.png" width="900" alt="Scrawly: Free Desktop SEO Crawler Built for Modern Search">
+  <a href="LICENSE"><img alt="مجوز MIT" src="https://img.shields.io/badge/license-MIT-6366f1"></a>
+  <img alt="macOS، Windows و Linux" src="https://img.shields.io/badge/platform-macOS%20%7C%20Windows%20%7C%20Linux-6366f1">
+  <img alt="۲۵۰ بررسی" src="https://img.shields.io/badge/checks-250-a855f7">
+  <a href="https://github.com/abalfazljam/scrawly-seo-crawler/releases"><img alt="آخرین نسخه" src="https://img.shields.io/github/v/release/abalfazljam/scrawly-seo-crawler?color=a855f7"></a>
 </p>
 
-**Official Portals & Network:**
-- 🌐 **Official Website:** [iliassami.com/scrawly](https://iliassami.com/scrawly)
-- ☁️ **Google Sites Hub:** [sites.google.com/view/scrawly-seo-crawler/home](https://sites.google.com/view/scrawly-seo-crawler/home)
-- ⚡ **Cloudflare Edge Node:** [iliassami-seo-cloudstack.pages.dev/scrawly-desktop-seo-crawler](https://iliassami-seo-cloudstack.pages.dev/scrawly-desktop-seo-crawler)
-- 📦 **GitHub Pages:** [iliassami.github.io/scrawly-seo-crawler](https://iliassami.github.io/scrawly-seo-crawler/)
+**Scrawly** یک خزنده دسکتاپ رایگان و متن‌باز سئو و ابزار بازرسی فنی سایت برای
+macOS، Windows و Linux است. یک وب‌سایت را خزش می‌کند، **۲۵۰ بررسی سئوی فنی، GEO
+(بهینه‌سازی برای موتورهای مولد) و وب عامل‌محور** را روی هر صفحه اجرا می‌کند،
+معماری سایت را ترسیم می‌کند و به زبان ساده می‌گوید چه چیزی را اصلاح کنید. برای
+سایت‌های وردپرس می‌تواند اصلاح‌های ایمن و بازگشت‌پذیر هم اعمال کند. Scrawly را
+**[Ilias Sami](https://iliassami.com/)** ساخته و زیر مجوز MIT برای جامعه سئو
+منتشر کرده است.
+
+> **این نسخه (فورک فارسی):** رابط کاربری به‌طور کامل فارسی و راست‌چین است،
+> پیش‌فرض فارسی است و با یک کلیک به انگلیسی تغییر می‌کند. برای Windows، macOS و
+> Linux نسخه‌های نصبی مستقل منتشر شده است.
+
+> **در یک جمله:** Scrawly یک برنامه دسکتاپ رایگان است که هر وب‌سایتی را از نظر
+> مشکلات فنی مؤثر بر رتبه گوگل و دیده‌شدن در جستجوی هوش مصنوعی (ChatGPT،
+> Perplexity، Google AI Overviews) بازرسی می‌کند؛ بدون حساب و بدون محدودیت صفحه.
+
+<p align="center">
+  <img src="site/images/scrawly-free-seo-crawler-built-for-google-and-ai-search-hero.png" width="900" alt="Scrawly: خزنده دسکتاپ رایگان سئو برای جستجوی مدرن">
+</p>
 
 ---
 
-## Contents
+## فهرست
 
-- [Install in one line](#install-in-one-line)
-- [What Scrawly checks](#what-scrawly-checks)
-- [Free alternative to Screaming Frog and Sitebulb](#a-free-alternative-to-screaming-frog-and-sitebulb)
-- [GEO and AEO: auditing for AI search](#geo-and-aeo-auditing-for-ai-search)
-- [Fix WordPress issues safely](#fix-wordpress-issues-safely)
-- [Privacy](#privacy-your-audits-stay-on-your-computer)
-- [FAQ](#frequently-asked-questions)
-- [Documentation](#documentation) · [Contributing](#contributing-and-feedback) · [License](#license-and-credits)
+- [نصب](#نصب)
+- [چه چیزهایی بررسی می‌شود](#چه-چیزهایی-بررسی-می‌شود)
+- [جایگزین رایگان Screaming Frog و Sitebulb](#جایگزین-رایگان-screaming-frog-و-sitebulb)
+- [GEO و AEO: بازرسی برای جستجوی هوش مصنوعی](#geo-و-aeo-بازرسی-برای-جستجوی-هوش-مصنوعی)
+- [اصلاح ایمن مشکلات وردپرس](#اصلاح-ایمن-مشکلات-وردپرس)
+- [حریم خصوصی](#حریم-خصوصی-بازرسی‌ها-روی-رایانه-شما-می‌مانند)
+- [پرسش‌های متداول](#پرسش‌های-متداول)
+- [مستندات](#مستندات) · [مشارکت](#مشارکت-و-بازخورد) · [مجوز](#مجوز-و-اعتبار)
 
-## Install in one line
+## نصب
 
-Scrawly installs itself, adds an app icon (Applications on macOS, the Start Menu on
-Windows, your app menu on Linux), and keeps itself up to date.
+### نسخه‌های نصبی از پیش ساخته‌شده
 
-**macOS or Linux** (Terminal):
+به صفحه [Releases](https://github.com/abalfazljam/scrawly-seo-crawler/releases)
+بروید و بسته مناسب سیستم خود را دانلود کنید:
+
+| سیستم | فایل | توضیح |
+|---|---|---|
+| **Windows** | `Scrawly-<version>-Windows-Setup.exe` | نصب‌کننده ویندوز (ویزارد نصب) |
+| **Windows** | `Scrawly-<version>-Windows-Portable.zip` | بسته قابل حمل با `install.bat` |
+| **macOS** | `Scrawly-<version>-macOS.zip` | شامل `install.command` |
+| **Linux** | `Scrawly-<version>-Linux.tar.gz` | شامل `install.sh` |
+
+نصب‌کنندهٔ ویندوز به‌طور خودکار git و Python 3.11+ را بررسی می‌کند (و در صورت
+نبود با winget نصب می‌کند)، Scrawly را در `%USERPROFILE%\Scrawly` می‌گذارد،
+محیط خصوصی Python را می‌سازد و میان‌بر Start Menu و Desktop اضافه می‌کند.
+
+### نصب با یک فرمان
+
+**macOS یا Linux** (Terminal):
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/IliasSami/scrawly-seo-crawler/main/install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/abalfazljam/scrawly-seo-crawler/main/install.sh | bash
 ```
 
 **Windows** (PowerShell):
 
 ```powershell
-irm https://raw.githubusercontent.com/IliasSami/scrawly-seo-crawler/main/install.ps1 | iex
+irm https://raw.githubusercontent.com/abalfazljam/scrawly-seo-crawler/main/install.ps1 | iex
 ```
 
-Then open **Scrawly** like any other app. There is nothing to sign up for.
+سپس **Scrawly** را مثل هر برنامه دیگری باز کنید. نیازی به ثبت‌نام نیست.
 
 <details>
-<summary><b>Prefer to install by hand?</b></summary>
+<summary><b>ترجیح می‌دهید دستی نصب کنید؟</b></summary>
 
-You need **Python 3.11 or newer** and **git**. (Node.js is not needed: releases ship the
-interface prebuilt.)
+به **Python 3.11 یا جدیدتر** و **git** نیاز دارید. (Node.js لازم نیست؛ نسخه‌های
+انتشار رابط کاربری را از پیش ساخته‌شده همراه دارند.)
 
 ```bash
-git clone https://github.com/IliasSami/scrawly-seo-crawler.git Scrawly
+git clone https://github.com/abalfazljam/scrawly-seo-crawler.git Scrawly
 cd Scrawly
 python3 scripts/install.py        # Windows: py scripts\install.py
 ```
 
-The installer creates a private Python environment, downloads the crawler browser
-(about 150 MB, once), and adds Scrawly to your apps. Full guide, Linux notes and
-troubleshooting: **[docs/DESKTOP.md](docs/DESKTOP.md)**.
+نصب‌کننده یک محیط خصوصی Python می‌سازد، مرورگر خزنده (حدود ۱۵۰ مگابایت، یک بار)
+را دانلود می‌کند و Scrawly را به برنامه‌های شما اضافه می‌کند. راهنمای کامل و
+رفع اشکال: **[docs/DESKTOP.md](docs/DESKTOP.md)**.
 </details>
 
-## What Scrawly checks
+### تغییر زبان
 
-Scrawly runs **250 checks** grouped into 23 areas. Every finding comes with why it matters,
-how to fix it, and the exact pages affected.
+- پیش‌فرض همه‌چیز **فارسی و راست‌چین** است.
+- دکمه `EN` در نوار کناری چپ، یا گزینه **زبان** در صفحه **تنظیمات**، رابط را
+  فوراً به انگلیسی تغییر می‌دهد. انتخاب شما ذخیره می‌شود.
+- دکمه `فا` شما را به فارسی برمی‌گرداند.
+- نسخه انگلیسی توضیحات: [README.en.md](README.en.md).
 
-| Area | Examples |
+## چه چیزهایی بررسی می‌شود
+
+Scrawly **۲۵۰ بررسی** را در ۲۳ حوزه اجرا می‌کند. هر یافته با دلیل اهمیت، روش
+اصلاح و صفحه‌های دقیقاً درگیر همراه است.
+
+| حوزه | نمونه‌ها |
 |---|---|
-| **Crawlability and indexability** | robots.txt rules, meta robots and `X-Robots-Tag`, noindex conflicts, orphan pages, crawl depth |
-| **Response codes and redirects** | 4xx and 5xx pages, redirect chains and loops, temporary vs permanent redirects |
-| **Titles, meta and headings** | missing, duplicate, too long or too short titles; pixel-width truncation; meta descriptions too thin for AI; H1 and heading order |
-| **Canonicalization** | missing, conflicting, cross-domain or non-indexable canonicals |
-| **Content quality** | thin and duplicate content, near-duplicates, readability |
-| **Structured data** | JSON-LD, Microdata and RDFa, with schema validation |
-| **Internal linking and architecture** | link graph, internal PageRank ("authority"), broken links, generic anchors |
-| **Performance and Core Web Vitals** | PageSpeed Insights lab and field (CrUX) data, TTFB, page weight |
-| **AI search readiness (GEO)** | which AI crawlers you allow or block, `llms.txt`, AI citation readiness |
-| **Agentic web** | how well AI agents can read and operate your site |
-| **And more** | images and alt text, hreflang, XML sitemaps, security and TLS, mobile, JavaScript rendering, pagination, WordPress specifics |
+| **قابلیت خزش و ایندکس** | قواعد robots.txt، متای robots و `X-Robots-Tag`، تناقض noindex، صفحه‌های یتیم، عمق خزش |
+| **کدهای پاسخ و تغییرمسیر** | صفحه‌های 4xx و 5xx، زنجیره و حلقه تغییرمسیر، تغییرمسیر موقت و دائمی |
+| **عنوان‌ها، متا و سرتیترها** | عنوان گم‌شده، تکراری، بلند یا کوتاه؛ بُرش بر اساس عرض پیکسل؛ توضیح متای کم‌محتوا برای AI؛ H1 و ترتیب سرتیترها |
+| **کانونیکال‌سازی** | کانونیکال گم‌شده، متناقض، بین‌دامنه یا غیرقابل‌ایندکس |
+| **کیفیت محتوا** | محتوای کم، تکراری و نزدیک به تکراری؛ خوانایی |
+| **داده ساختاریافته** | JSON-LD، Microdata و RDFa با اعتبارسنجی schema |
+| **پیوند داخلی و معماری** | گراف پیوند، PageRank داخلی («اعتبار»)، پیوندهای شکسته، لنگرهای عمومی |
+| **عملکرد و Core Web Vitals** | داده آزمایشگاهی و میدانی PageSpeed Insights (CrUX)، TTFB، وزن صفحه |
+| **آمادگی جستجوی هوش مصنوعی (GEO)** | خزنده‌های AI مجاز یا مسدود، `llms.txt`، آمادگی نقل‌قول برای AI |
+| **وب عامل‌محور** | توانایی عامل‌های AI در خواندن و کار با سایت |
+| **و بیشتر** | تصویرها و متن جایگزین، hreflang، نقشه سایت XML، امنیت و TLS، موبایل، رندر جاوااسکریپت، صفحه‌بندی، موارد خاص وردپرس |
 
-The full catalogue, with severity and fix tier for every check, is in
-[docs/CHECK_MANIFEST.yaml](docs/CHECK_MANIFEST.yaml).
+فهرست کامل با شدت و سطح اصلاح برای هر بررسی در
+[docs/CHECK_MANIFEST.yaml](docs/CHECK_MANIFEST.yaml) است.
 
 <p align="center">
-  <img src="site/images/scrawly-250-technical-seo-checks-impact-matrix.png" width="900" alt="Scrawly 250+ Technical SEO Checks Impact Matrix">
+  <img src="site/images/scrawly-250-technical-seo-checks-impact-matrix.png" width="900" alt="ماتریس تأثیر ۲۵۰ بررسی فنی سئو در Scrawly">
 </p>
 
-**Also included:** JavaScript rendering, custom extraction, saved crawl profiles, a 3D site
-graph and depth tree, crawl-to-crawl comparison, scheduled audits with regression alerts,
-Google Search Console and GA4 data, branded HTML and PDF reports, an AI writer for titles
-and meta descriptions (bring your own AI key), and an MCP server so AI assistants can work
-with your audits ([docs/MCP.md](docs/MCP.md)).
+**همچنین:** رندر جاوااسکریپت، استخراج سفارشی، پروفایل‌های ذخیره‌شده خزش، گراف
+سه‌بعدی سایت و درخت عمق، مقایسه خزش‌ها، بازرسی زمان‌بندی‌شده با هشدار بازگشت،
+داده Google Search Console و GA4، گزارش HTML و PDF برندشده، نویسنده هوش
+مصنوعی برای عنوان و توضیح متا (با کلید خودتان) و سرور MCP تا دستیارهای هوش
+مصنوعی با بازرسی‌های شما کار کنند ([docs/MCP.md](docs/MCP.md)).
 
-## A free alternative to Screaming Frog and Sitebulb
+## جایگزین رایگان Screaming Frog و Sitebulb
 
-Screaming Frog SEO Spider and Sitebulb are excellent tools. Scrawly is a free, open-source
-option for people who want a deep technical audit without a licence, plus checks for AI search.
+Screaming Frog SEO Spider و Sitebulb ابزارهای عالی‌ای هستند. Scrawly یک گزینه
+رایگان و متن‌باز برای کسانی است که بازرسی فنی عمیق بدون مجوز می‌خواهند، به‌همراه
+بررسی‌های جستجوی هوش مصنوعی.
 
 | | Screaming Frog / Sitebulb | **Scrawly** |
 |---|---|---|
-| Price | Paid licence or subscription (limited free tier or trial) | **Free and open-source (MIT)** |
-| Account or licence key | Needed for full use | **None** |
-| Page limit | The free tier is capped | **No cap: you set the limit** |
-| AI search (GEO) and agentic-web checks | Some, depending on version | **A dedicated set: AI crawler access, `llms.txt`, citation and agent readiness** |
-| Fixes | Report only | **Safe, reversible fixes on WordPress** |
-| Source code | Closed | **Open: read, audit, contribute** |
+| قیمت | مجوز یا اشتراک پرداختی (نسخه رایگان محدود یا آزمایشی) | **رایگان و متن‌باز (MIT)** |
+| حساب یا کلید مجوز | برای استفاده کامل لازم است | **هیچ** |
+| محدودیت صفحه | نسخه رایگان سقف دارد | **بدون سقف؛ خودتان تعیین می‌کنید** |
+| بررسی جستجوی AI (GEO) و وب عامل‌محور | بسته به نسخه، برخی | **مجموعه اختصاصی: دسترسی خزنده AI، `llms.txt`، آمادگی نقل‌قول و عامل** |
+| اصلاح | فقط گزارش | **اصلاح ایمن و بازگشت‌پذیر در وردپرس** |
+| کد منبع | بسته | **باز: بخوانید، بررسی کنید، مشارکت کنید** |
 
 <p align="center">
-  <img src="site/images/scrawly-vs-screaming-frog-feature-comparison-table.png" width="900" alt="Scrawly vs Screaming Frog vs Sitebulb Feature Comparison">
+  <img src="site/images/scrawly-vs-screaming-frog-feature-comparison-table.png" width="900" alt="مقایسه Scrawly با Screaming Frog و Sitebulb">
 </p>
 
-Scrawly is independent and not affiliated with Screaming Frog Ltd or Sitebulb.
+Scrawly مستقل است و وابسته به Screaming Frog Ltd یا Sitebulb نیست.
 
-## GEO and AEO: auditing for AI search
+## GEO و AEO: بازرسی برای جستجوی هوش مصنوعی
 
-Search now includes AI answer engines that read your pages and decide whether to cite
-you. Scrawly audits for **Generative Engine Optimization (GEO)** and **Answer Engine
-Optimization (AEO)**:
+جستجو حالا شامل موتورهای پاسخ هوش مصنوعی است که صفحه‌های شما را می‌خوانند و
+تصمیم می‌گیرند به شما استناد کنند یا نه. Scrawly برای **بهینه‌سازی موتور مولد
+(GEO)** و **بهینه‌سازی موتور پاسخ (AEO)** بازرسی می‌کند:
 
-- **AI crawler access:** a matrix of which AI bots (GPTBot, ClaudeBot, PerplexityBot,
-  Google-Extended, OAI-SearchBot and others) your robots.txt and firewall allow or block.
-- **`llms.txt`:** whether you publish a curated index for AI systems, and its quality.
-- **Meta as AI context:** a description is often the first thing an AI reads about a page,
-  so Scrawly flags descriptions too thin to understand and can draft an entity-rich one
-  from the page's own content.
-- **Entities and structured data:** the schema and named entities that help search engines
-  and AI understand what a page is about.
+- **دسترسی خزنده‌های AI:** ماتریسی از اینکه robots.txt و فایروال شما کدام
+  ربات‌های AI (GPTBot، ClaudeBot، PerplexityBot، Google-Extended،
+  OAI-SearchBot و دیگران) را مجاز یا مسدود می‌کنند.
+- **`llms.txt`:** اینکه فهرست راهنمای اختصاصی برای سیستم‌های AI منتشر می‌کنید
+  یا نه، و کیفیت آن.
+- **متا به‌عنوان زمینه AI:** توضیح متا اغلب نخستین چیزی است که AI درباره صفحه
+  می‌خواند؛ Scrawly توضیح‌های بسیار کم را علامت می‌زند و می‌تواند از محتوای خود
+  صفحه یک توضیح غنی از موجودیت‌ها بسازد.
+- **موجودیت‌ها و داده ساختاریافته:** schema و موجودیت‌های نام‌دار که به موتورهای
+  جستجو و AI کمک می‌کنند بفهمند صفحه درباره چیست.
 
 <p align="center">
-  <img src="site/images/scrawly-geo-aeo-ai-crawlers-chatgpt-perplexity-audit.png" width="900" alt="Scrawly Generative Engine Optimization (GEO) & AI Crawlers Audit">
+  <img src="site/images/scrawly-geo-aeo-ai-crawlers-chatgpt-perplexity-audit.png" width="900" alt="بازرسی GEO و خزنده‌های AI در Scrawly">
 </p>
 
-## Four-Step Agency Audit Workflow
+## گردش کار چهارمرحله‌ای بازرسی آژانسی
 
 <p align="center">
-  <img src="site/images/scrawly-four-step-client-ready-audit-report-workflow.png" width="900" alt="Scrawly 4-Step Agency Audit Workflow">
+  <img src="site/images/scrawly-four-step-client-ready-audit-report-workflow.png" width="900" alt="گردش کار چهارمرحله‌ای بازرسی Scrawly">
 </p>
 
-1. **Target URL Input:** Configure depth, concurrency, user-agents, and custom robots rules.
-2. **Automated Heuristic Scan:** Dual-pass HTTP inspection and headless Chromium JavaScript rendering.
-3. **Interactive Visual Dashboard:** Prioritized issue triaging by impact score and crawl depth.
-4. **Client-Ready Deliverables:** Instant export to white-label PDF, Excel/CSV, and portable SQLite databases.
+1. **ورود نشانی هدف:** عمق، هم‌زمانی، عامل کاربر و قواعد robots سفارشی را تنظیم کنید.
+2. **اسکن خودکار اکتشافی:** بازرسی HTTP دوطرفه و رندر جاوااسکریپت با Chromium بی‌سر.
+3. **داشبورد بصری تعاملی:** اولویت‌بندی مشکلات بر اساس امتیاز تأثیر و عمق خزش.
+4. **خروجی آماده تحویل به مشتری:** خروجی فوری PDF سفیدبرند، Excel/CSV و پایگاه‌داده SQLite قابل حمل.
 
-## Fix WordPress issues safely
+## اصلاح ایمن مشکلات وردپرس
 
-Connect a WordPress site with the lightweight **Scrawly Connector** plugin and Scrawly can
-fix titles, meta descriptions, canonicals and redirects for you:
+با اتصال سایت وردپرس از طریق افزونه سبک **Scrawly Connector**، Scrawly می‌تواند
+عنوان، توضیح متا، canonical و تغییرمسیرها را برای شما اصلاح کند:
 
-- a **rollback snapshot is saved before every change**, and every fix can be undone;
-- changes to the live site always **ask for your confirmation first**;
-- higher-risk issues are **never auto-applied**; they're flagged for a person to review.
+- **پیش از هر تغییر یک عکس فوری برای بازگشت ذخیره می‌شود** و هر اصلاح قابل
+  بازگردانی است؛
+- تغییرهای سایت زنده همیشه **نخست تأیید شما را می‌خواهند**؛
+- مشکلات پرخطر **هرگز خودکار اعمال نمی‌شوند** و برای بازبینی انسانی علامت می‌خورند.
 
-See [docs/WORDPRESS_CONNECTOR.md](docs/WORDPRESS_CONNECTOR.md). Every other site (Shopify,
-Wix, Webflow, Next.js, custom) gets the full read-only audit.
+راهنما: [docs/WORDPRESS_CONNECTOR.md](docs/WORDPRESS_CONNECTOR.md). بقیه
+سایت‌ها (Shopify، Wix، Webflow، Next.js، سفارشی) بازرسی کامل فقط‌خواندنی
+می‌گیرند.
 
-## Privacy: your audits stay on your computer
+## حریم خصوصی: بازرسی‌ها روی رایانه شما می‌مانند
 
-Scrawly has no accounts and no analytics. Your crawls, findings and reports are stored on
-your computer only. Scrawly connects to:
+Scrawly حساب کاربری و تحلیل آماری ندارد. خزش‌ها، یافته‌ها و گزارش‌های شما فقط
+روی رایانه خودتان ذخیره می‌شوند. Scrawly تنها به این موارد متصل می‌شود:
 
-- the websites **you** choose to audit;
-- GitHub, to check for updates (turn off with `SCRAWLY_AUTO_UPDATE=0`);
-- services **you** configure, such as PageSpeed Insights, Google Search Console or your AI provider;
-- the feedback service, **only when you click Send** on a feedback note.
+- وب‌سایت‌هایی که **شما** برای بازرسی انتخاب می‌کنید؛
+- GitHub، برای بررسی به‌روزرسانی (با `SCRAWLY_AUTO_UPDATE=0` خاموش کنید)؛
+- سرویس‌هایی که **شما** پیکربندی می‌کنید، مانند PageSpeed Insights، Google Search Console یا ارائه‌دهنده AI؛
+- سرویس بازخورد، **تنها وقتی روی ارسال** در یادداشت بازخورد کلیک کنید.
 
-The app's local engine only accepts requests from the Scrawly window itself, so other
-websites can't use it. Report security issues as described in [SECURITY.md](SECURITY.md).
+موتور محلی برنامه فقط درخواست‌های پنجره Scrawly را می‌پذیرد، پس وب‌سایت‌های دیگر
+نمی‌توانند از آن استفاده کنند. گزارش مشکلات امنیتی: [SECURITY.md](SECURITY.md).
 
-## Frequently asked questions
+## پرسش‌های متداول
 
-**What is Scrawly?**
-Scrawly is a free, open-source SEO crawler and technical site audit tool that runs as a
-desktop app on macOS, Windows and Linux. It checks every page of a website for 250
-technical SEO, GEO and agentic-web issues and explains how to fix them.
+**Scrawly چیست؟**
+Scrawly یک خزنده سئو و ابزار بازرسی فنی سایت، رایگان و متن‌باز است که به‌صورت
+برنامه دسکتاپ روی macOS، Windows و Linux اجرا می‌شود. هر صفحه وب‌سایت را از نظر
+۲۵۰ مشکل سئوی فنی، GEO و وب عامل‌محور بررسی می‌کند و راه اصلاح می‌دهد.
 
-**Is there a free alternative to Screaming Frog?**
-Yes. Scrawly is a free, open-source alternative to Screaming Frog SEO Spider and Sitebulb.
-It has no page cap and no licence, and it adds AI-search (GEO) checks and safe WordPress fixes.
+**آیا جایگزین رایگان Screaming Frog وجود دارد؟**
+بله. Scrawly جایگزین رایگان و متن‌باز Screaming Frog SEO Spider و Sitebulb است.
+سقف صفحه و مجوز ندارد و بررسی‌های جستجوی هوش مصنوعی (GEO) و اصلاح ایمن وردپرس
+هم دارد.
 
-**Is Scrawly really free?**
-Yes. Scrawly is free and open-source under the MIT License, with no account, subscription or
-usage limit. Audits run on your own computer, so there is no per-crawl cost.
+**آیا Scrawly واقعاً رایگان است؟**
+بله. Scrawly زیر مجوز MIT رایگان و متن‌باز است، بدون حساب، اشتراک یا محدودیت
+استفاده. بازرسی روی رایانه خودتان اجرا می‌شود، پس هزینه‌ای برای هر خزش نیست.
 
-**Do I need to create an account?**
-No. Install it and start auditing. There is no sign-up, login or approval.
+**آیا باید حساب بسازم؟**
+نه. نصب کنید و بازرسی را شروع کنید. ثبت‌نام، ورود یا تأیید لازم نیست.
 
-**Does Scrawly work on websites that aren't WordPress?**
-Yes. The audit works on any website. Only the one-click fixes are WordPress-specific.
+**آیا Scrawly روی سایت‌های غیر وردپرس کار می‌کند؟**
+بله. بازرسی روی هر وب‌سایتی کار می‌کند. فقط اصلاح یک‌کلیکی مخصوص وردپرس است.
 
-**Can Scrawly check AI search and GEO readiness?**
-Yes. It checks AI crawler access, `llms.txt`, whether titles and descriptions give AI enough
-context, structured data, and how well AI agents can use the site.
+**آیا می‌توانم رابط را انگلیسی کنم؟**
+بله. پیش‌فرض فارسی است؛ با دکمه `EN` در نوار کناری یا گزینه **زبان** در
+**تنظیمات** به انگلیسی بروید. دکمه `فا` شما را برمی‌گرداند.
 
-**How many pages can Scrawly crawl?**
-There is no fixed cap. You choose the limit per audit; how far you can go depends on your
-computer and the website.
+**آیا Scrawly آمادگی جستجوی AI و GEO را بررسی می‌کند؟**
+بله. دسترسی خزنده‌های AI، `llms.txt`، کافی‌بودن زمینه عنوان و توضیح برای AI،
+داده ساختاریافته و توانایی استفاده عامل‌های AI از سایت را بررسی می‌کند.
 
-**Who made Scrawly?**
-Scrawly was created by [Ilias Sami](https://iliassami.com/), an SEO consultant, as a free
-contribution to the SEO community. Contact: [me@iliassami.com](mailto:me@iliassami.com).
+**چند صفحه می‌تواند خزش کند؟**
+سقف ثابتی ندارد. محدودیت هر بازرسی را خودتان انتخاب می‌کنید؛ میزان ممکن به
+رایانه و وب‌سایت بستگی دارد.
 
-## Documentation
+**چه کسی Scrawly را ساخته است؟**
+Scrawly را [Ilias Sami](https://iliassami.com/)، مشاور سئو، به‌عنوان سهمی
+رایگان برای جامعه سئو ساخته است. تماس: [me@iliassami.com](mailto:me@iliassami.com).
+این نسخه فارسی، فورکی از همان پروژه است و متن‌باز می‌ماند.
 
-- [docs/DESKTOP.md](docs/DESKTOP.md): install, update, Linux notes and troubleshooting
-- [docs/WORDPRESS_CONNECTOR.md](docs/WORDPRESS_CONNECTOR.md): the WordPress fix plugin
-- [docs/MCP.md](docs/MCP.md): use your audits from AI assistants (MCP)
-- [docs/CHECK_MANIFEST.yaml](docs/CHECK_MANIFEST.yaml): the full check catalogue
-- [CHANGELOG.md](CHANGELOG.md): what changed in each release
+## مستندات
 
-## Contributing and feedback
+- [docs/DESKTOP.md](docs/DESKTOP.md): نصب، به‌روزرسانی، نکات Linux و رفع اشکال
+- [docs/WORDPRESS_CONNECTOR.md](docs/WORDPRESS_CONNECTOR.md): افزونه اصلاح وردپرس
+- [docs/MCP.md](docs/MCP.md): استفاده از بازرسی‌ها در دستیارهای هوش مصنوعی (MCP)
+- [docs/CHECK_MANIFEST.yaml](docs/CHECK_MANIFEST.yaml): فهرست کامل بررسی‌ها
+- [CHANGELOG.md](CHANGELOG.md): تغییرهای هر نسخه
 
-Scrawly gets better from community input:
+## مشارکت و بازخورد
 
-- **In the app:** click the speech-bubble icon (**Send feedback**) at the bottom of the left
-  bar. No GitHub account needed.
-- **On GitHub:** [open an issue](https://github.com/IliasSami/scrawly-seo-crawler/issues) or
-  a pull request. See [CONTRIBUTING.md](CONTRIBUTING.md).
+Scrawly با ورودی جامعه بهتر می‌شود:
 
-## License and credits
+- **در برنامه:** روی نماد گفتگو (**ارسال بازخورد**) در پایین نوار کناری کلیک کنید. به حساب GitHub نیاز نیست.
+- **در GitHub:** [issue باز کنید](https://github.com/abalfazljam/scrawly-seo-crawler/issues)
+  یا pull request بفرستید. [CONTRIBUTING.md](CONTRIBUTING.md) را ببینید.
 
-Scrawly is released under the [MIT License](LICENSE). Copyright (c) 2026
+## مجوز و اعتبار
+
+Scrawly زیر [مجوز MIT](LICENSE) منتشر شده است. حق نسخه‌برداری (c) 2026
 [Ilias Sami](https://iliassami.com/) ([me@iliassami.com](mailto:me@iliassami.com)).
-If you use Scrawly in research or writing, see [CITATION.cff](CITATION.cff).
+اگر از Scrawly در پژوهش یا نوشته استفاده می‌کنید، [CITATION.cff](CITATION.cff) را ببینید.
 
-Built for the SEO community. If Scrawly helps you, a star on GitHub helps others find it.
+برای جامعه سئو ساخته شده است. اگر Scrawly به شما کمک می‌کند، یک ستاره در GitHub
+کمک می‌کند دیگران آن را پیدا کنند.
