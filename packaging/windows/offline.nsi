@@ -33,7 +33,7 @@ OutFile "${OUTFILE}"
 InstallDir "$PROFILE\Scrawly"
 InstallDirRegKey HKCU "Software\Scrawly" "InstallDir"
 RequestExecutionLevel user
-SetCompressor /SOLID lzma
+SetCompressor lzma
 SetCompressorDictSize 64
 CRCCheck on
 
