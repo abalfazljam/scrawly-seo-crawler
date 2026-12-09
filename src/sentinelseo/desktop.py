@@ -92,7 +92,7 @@ def _apply_windows_window_icon(timeout: float = 20.0) -> None:
     pid = kernel32.GetCurrentProcessId()
     found: list[int] = []
 
-    @ctypes.WINFUNCTYPE(wintypes.BOOL, wintypes.HWND, wintypes.LPARAM)
+    @ctypes.WINFUNCTYPE(wintypes.BOOL, wintypes.HWND, wintypes.LPARAM)  # type: ignore[untyped-decorator]
     def _collect(hwnd: int, _param: int) -> bool:
         wnd_pid = wintypes.DWORD()
         user32.GetWindowThreadProcessId(hwnd, ctypes.byref(wnd_pid))
