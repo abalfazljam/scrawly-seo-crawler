@@ -76,10 +76,10 @@ Section "Install"
   File /r "${STAGE}\*"
 
   CreateShortCut "$SMPROGRAMS\Scrawly.lnk" "$INSTDIR\runtime\pythonw.exe" \
-    "-m sentinelseo.desktop" "$INSTDIR" 0 SW_SHOWNORMAL "" \
+    "-m sentinelseo.desktop" "$INSTDIR\assets\icons\scrawly.ico" 0 SW_SHOWNORMAL "" \
     "Scrawly: free SEO and GEO site audit"
   CreateShortCut "$DESKTOP\Scrawly.lnk" "$INSTDIR\runtime\pythonw.exe" \
-    "-m sentinelseo.desktop" "$INSTDIR" 0 SW_SHOWNORMAL "" \
+    "-m sentinelseo.desktop" "$INSTDIR\assets\icons\scrawly.ico" 0 SW_SHOWNORMAL "" \
     "Scrawly: free SEO and GEO site audit"
 
   WriteUninstaller "$INSTDIR\Uninstall.exe"
