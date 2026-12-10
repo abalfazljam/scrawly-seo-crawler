@@ -545,7 +545,7 @@ def test_client_connection(client_id: int, data: dict[str, str]) -> dict[str, An
         conn.close()
         return {"connected": True, **status}
     except Exception as e:  # noqa: BLE001
-        return {"connected": False, "detail": str(e)[:200]}
+        return {"connected": False, "detail": str(e)[:400]}
 
 
 @app.post("/api/clients/{client_id}/detect")
@@ -1476,7 +1476,7 @@ def ai_test() -> dict[str, Any]:
         reply = ai_complete(cfg, "You are a terse assistant.", "Reply with exactly: OK", max_tokens=10)
         return {"ok": True, "model": cfg["model"], "reply": reply[:60]}
     except Exception as e:  # noqa: BLE001
-        return {"ok": False, "detail": str(e)[:200]}
+        return {"ok": False, "detail": str(e)[:400]}
 
 
 # The assistant is a localized analyst: it may only reason over the active
@@ -2878,7 +2878,7 @@ def wp_status() -> dict[str, Any]:
         client.close()
         return {"connected": True, **status}
     except Exception as e:  # noqa: BLE001
-        return {"connected": False, "detail": str(e)[:200]}
+        return {"connected": False, "detail": str(e)[:400]}
 
 
 _FIX_PROMPTS: dict[str, str] = {

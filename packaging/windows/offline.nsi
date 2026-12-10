@@ -12,7 +12,7 @@ Unicode true
 !include "LogicLib.nsh"
 
 !ifndef VERSION
-  !define VERSION "1.2.1"
+  !define VERSION "1.2.2"
 !endif
 !ifndef STAGE
   !error "STAGE is required (the folder that holds runtime, browsers, src and ui)"

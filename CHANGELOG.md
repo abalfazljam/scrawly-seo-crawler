@@ -2,6 +2,22 @@
 
 All notable changes to Scrawly. Versions follow [Semantic Versioning](https://semver.org/).
 
+## 1.2.2 (2026-12) — Clear connection errors
+
+### Fixes
+
+- **The AI connection test now tells you why the provider refused.** Scrawly shows the
+  provider's own message, for example "This model is at concurrency capacity", instead of
+  only an HTTP status. A rate-limited (429) or busy (503) provider is retried once, after
+  the delay its `Retry-After` header asks for.
+- **The WordPress connection test shows the site's real answer.** A wrong key now shows
+  "Invalid or missing Scrawly connection key", a firewall page is named as a firewall, and
+  a missing plugin says the plugin is not active.
+- **Sites that block the `?rest_route=` form still connect.** The test tries
+  `/wp-json/scrawly/v1/...` when the first form returns 403 or 404.
+- Requests send a Scrawly user agent instead of the HTTP library default, which some
+  server firewalls block.
+
 ## 1.2.1 (2026-12) — Windows launch fix
 
 ### Highlights

@@ -96,14 +96,15 @@ jobs:
           files: dist-release/*
           generate_release_notes: true
           body: |
-            ## Scrawly 1.2.1 — Windows launch fix
+            ## Scrawly 1.2.2 — Clear connection errors
 
-            - The installed app now opens from the Start Menu and desktop shortcuts. A small
-              launcher gives Python a log file before the app starts; a missing error stream
-              used to close it before the window appeared.
-            - A second launch shows “Scrawly is already open” instead of failing silently.
-            - Startup errors go to `%APPDATA%\Scrawly\launcher.log` and a short message box.
-            - Offline installs skip the update check at launch.
+            - The AI connection test shows the provider's own message, such as “This model
+              is at concurrency capacity”, instead of only an HTTP 429.
+            - A rate-limited (429) or busy (503) AI provider is retried once.
+            - The WordPress connection test shows the site's real reason: a wrong key, a
+              firewall page, or a missing plugin.
+            - The WordPress test also tries `/wp-json/...` when a site blocks `?rest_route=`.
+            - Requests send a Scrawly user agent, which fewer firewalls block.
             - The Windows setup is fully offline: Python and the crawler browser are inside it.
             - Installable packages for Windows, macOS and Linux.
 
